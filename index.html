@@ -657,11 +657,52 @@ html.arm .cartbar .cnt{margin:0 0 0 9px}
 @media(max-width:374px){.nav{gap:6px;padding:12px}.logo{width:76px;padding:6px 8px}.pill{padding:0 10px;font-size:14px}}
 @media(max-width:359px){.row{flex-wrap:wrap}.row .ctl{flex:1 1 100%}.row .add{width:100%}.card .step{justify-content:space-between}.card .step button{width:40px}}
 @media(max-height:480px){.topbar{position:static}html{scroll-padding-top:12px}.cartbar.show{right:auto;width:calc(50vw - 18px)}.cartbar.show~#trkBar{bottom:12px;left:auto;right:12px;transform:none;width:calc(50vw - 18px)}body:has(.cartbar.show):has(#trkBar.show) .help{transform:translateY(-70px)}}
+/* ==== 24 Dec 2026: less to scroll, order in two steps ==== */
+html{overflow-x:clip}.hero{overflow:clip}
+.hero h1 .e{display:inline-block;max-width:13ch}html.arm .hero h1 .e{display:none}
+.hero-in{position:relative}.hero h1,.hero p,.hero .ctas{position:relative}
+.btn-primary{min-width:150px;justify-content:center;text-align:center}
+.ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:20px max(16px,calc((100vw - 1208px)/2)) 20px;background:#fdf3df}
+.ask p{margin:0;flex:1 1 260px;color:#3d4d40;font-size:15.5px;line-height:1.45}.ask b{display:block;font:400 25px/1.15 var(--paint);color:var(--deep);margin-bottom:3px}
+.ask .btn{display:inline-flex;align-items:center;gap:9px;background:var(--ok);color:#fff;text-decoration:none}
+html.arm .ask{direction:rtl}
+.topbar .srow{gap:8px}.search{min-width:0}.search input{min-width:0}
+.allc,.wb{flex:none;min-height:46px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;text-decoration:none}
+.allc{background:var(--deep);color:#fff;padding:0 13px;font-size:15px}.wb{width:46px;background:var(--ok);color:#fff}
+@media(max-width:599px){.topbar .arsw{display:none}}
+.ph{position:relative}.no{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.92);color:var(--ink);font-size:12.5px;font-weight:600;line-height:1;padding:5px 8px;border-radius:8px}
+@media(max-width:599px){
+.rows .grid{grid-template-columns:minmax(0,1fr);gap:0}
+.rows .card,.rows .card.lo{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;align-items:center;outline:0;background:none;box-shadow:none}
+.rows .card .ph,.rows .card.nophoto::before{width:76px;height:76px;aspect-ratio:1;border-radius:12px;overflow:hidden}
+.rows .no{display:none}
+.rows .body{padding:0;gap:5px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.rows .nm,.rows .desc,.rows .opts{grid-column:1/-1}.rows .card:not(:has(.opts)) .nm{grid-column:1}.rows .card:not(:has(.opts)) .desc{order:3}
+.rows .row{grid-column:1/-1;justify-content:space-between}.rows .card:not(:has(.opts)):not(:has(.desc)) .row{grid-column:1/-1}
+.rows .desc{margin:0}.rows .card.has h3{color:var(--ember)}
+}
+#cats{border:0;padding:0;width:100%;max-width:560px;max-height:88dvh;margin:auto auto 0;border-radius:22px 22px 0 0;background:#fff;color:var(--ink);overflow:auto}
+#cats[open]{animation:catup .4s var(--ease)}#cats::backdrop{background:rgba(10,40,23,.6)}@keyframes catup{from{transform:translateY(60px);opacity:0}}
+#cats .sh-h{position:sticky;top:0;background:#fff;z-index:1}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:4px 16px 24px}.cg button{display:flex;align-items:center;gap:10px;min-height:64px;text-align:start;background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+.cg img{width:52px;height:52px;border-radius:11px;object-fit:cover;flex:none}.cg b{display:block;font-weight:600;font-size:15px;line-height:1.2}.cg small{color:var(--mute);font-size:13px}
+html.arm #cats{direction:rtl}@media(min-width:700px){#cats{margin:auto;border-radius:22px;max-width:760px}.cg{grid-template-columns:repeat(3,1fr)}}
+#ups h4{font:400 22px/1.1 var(--paint);color:var(--deep);margin:20px 0 10px}
+.ups{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 4px}.ups::-webkit-scrollbar{display:none}
+.ups button{position:relative;flex:0 0 104px;display:flex;flex-direction:column;text-align:start;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.ups img{width:104px;height:92px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}.ups b{font-weight:600;font-size:14px;line-height:1.25;margin-top:6px}.ups small{color:var(--red);font-weight:700;font-size:14px}
+.ups i{position:absolute;right:6px;top:48px;width:38px;height:38px;border-radius:50%;background:var(--ember);color:#fff;display:grid;place-items:center;font:600 22px/1 Rubik,sans-serif}
+.sheet .bk{display:inline-grid;place-items:center;margin-inline-end:10px}.sheet .sh-h h3{flex:1}html.arm .bk svg{transform:scaleX(-1)}
+.sheet.s1 .bk,.sheet.s1 .h2s,.sheet:not(.s1) .h1s,.sheet:not(.s1) #ups,.sheet:not(.s1) #cartList,.sheet:not(.s1) #next,.sheet.s1 #send,.sheet.s1 .note{display:none}
+.sheet.s1 .sh-b:not(#doneBox)>*:not(#cartList):not(#ups):not(.tot):not(#minNote){display:none!important}
+.sheet.onestep .sh-b:not(#doneBox)>*{display:revert}.sheet.onestep #next,.sheet.onestep .bk,.sheet.onestep .h2s{display:none!important}.sheet.onestep #send,.sheet.onestep #cartList,.sheet.onestep .h1s,.sheet.onestep .note{display:block!important}
+.sheet.fin .bk,.sheet.fin .h2s{display:none!important}.sheet.fin .sh-h{justify-content:flex-end}
 </style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.500 20.500l1.300-4.300A8.700 8.700 0 1 1 8 19.300z"/><path d="M9 8.200c-.6 3.400 3.300 7.300 6.800 6.700l.5-1.700-2.200-1-1 1c-1-.5-1.800-1.300-2.300-2.300l1-1-1-2.200z"/></symbol><symbol id="i-tel" viewBox="0 0 24 24"><path d="M6 3h3.500l1.500 5-2.200 1.600a12 12 0 0 0 5.600 5.600L16 13l5 1.500V18a3 3 0 0 1-3.200 3A16 16 0 0 1 3 6.200 3 3 0 0 1 6 3z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol></defs></svg>
 <div class="smp"><span class="e">Sample: orders are not sent. Call and WhatsApp are real.</span><span class="a">موقع تجريبي: الطلبات لا تُرسل. الاتصال وواتساب حقيقيان.</span></div>
 <header class="hero" id="top">
   <div class="nav" id="nav">
@@ -672,18 +713,19 @@ html.arm .cartbar .cnt{margin:0 0 0 9px}
   </div>
   <a class="panel" href="#menu" aria-label="See the Pakistani specialities"><img fetchpriority="high" width="1100" height="800" srcset="photos/hero-pk-560.webp 560w, photos/hero-pk-1100.webp 1100w" sizes="(min-width:820px) 560px, 94vw" src="photos/hero-pk-1100.webp" alt="Chicken Kadai, Palak Gosht and Peshawari Keema"></a>
   <div class="hero-in">
-    <h1><span class="e">Pakistani kadai, nihari <b>&amp;</b> keema</span><span class="a">كداي ونهاري <b>وكيما</b> باكستانية</span></h1>
+    <h1><span class="e">Tear the naan. Share the kadai.</span><span class="a">خبز ساخن وكداي للجميع</span></h1>
     <p><span class="e">Pakistani specialities, with Indian, Chinese and live grill too. Open 24 hours in Al Nahda, Sharjah, with free home delivery.</span><span class="a">أطباق باكستانية مميزة، مع أكل هندي وصيني ومشاوي. مفتوح 24 ساعة في النهدة، الشارقة، والتوصيل مجاني.</span></p>
     <div class="ctas">
-      <a class="btn btn-primary" href="#menu"><span class="e">Browse menu</span><span class="a">شاهد القائمة</span></a>
+      <a class="btn btn-primary" href="#menu"><span class="e">Order now</span><span class="a">اطلب الآن</span></a>
       <a class="btn btn-ghost" href="#menu" id="again" style="display:none"><span class="e">Order again</span><span class="a">اطلب مرة أخرى</span></a>
       <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bait+Al+Rawi+Restaurant+Al+Nahda+Sharjah"><span class="e">Directions</span><span class="a">الموقع</span></a>
     </div>
   </div>
 </header>
 
+<section class="ask"><p><b><span class="e">Not sure how much to order?</span><span class="a">محتار كم تطلب؟</span></b><span class="e">Tell us how many of you are eating. We’ll help you choose.</span><span class="a">أخبرنا كم شخص على السفرة ونساعدك في الاختيار.</span></p><a class="btn" id="askWa" target="_blank" rel="noopener" href="https://wa.me/971503737639"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="e">Ask us on WhatsApp</span><span class="a">اسألنا على واتساب</span></a></section>
 <div class="topbar" id="menu">
-  <div class="srow"><label class="search">🔍<input id="q" type="search" placeholder="Search dishes… / ابحث" autocomplete="off"></label><button class="arsw" id="arSw" type="button" aria-label="Arabic / English">عربي</button></div>
+  <div class="srow"><label class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Find a dish" autocomplete="off"></label><button class="allc" id="allc" type="button"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg><span class="e">Menu</span><span class="a">القائمة</span></button><a class="wb" data-wa target="_blank" rel="noopener" href="https://wa.me/971503737639" aria-label="WhatsApp"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg></a><button class="arsw" id="arSw" type="button" aria-label="Arabic / English">عربي</button></div>
   <nav class="chips" id="chips"></nav>
 </div>
 
@@ -710,13 +752,13 @@ html.arm .cartbar .cnt{margin:0 0 0 9px}
 <footer><svg class="urdu" viewBox="-0.9 -112.9 304 144.4" role="img" aria-label="پھر ملیں گے (see you again)"><path d="M22.6 5Q20.1 5 17.9 4.9Q15.6 4.8 13.6 4.5Q11.6 4.3 9.9 3.9Q8.2 3.6 6.8 3.1Q4 2.2 2.6 0.3Q1.1 -1.5 1.1 -4.4Q1.1 -8.4 2.3 -11.8Q3.5 -15.3 6.8 -19Q8 -20.3 9.6 -21.5Q11.2 -22.8 13.9 -24.5Q16.7 -26.2 21.4 -28.9Q23 -29.8 24.1 -30.6Q25.2 -31.5 25.7 -32.1Q26.8 -33.5 27.4 -33.5Q28.2 -33.5 28.2 -32.3Q28.2 -30.5 27.3 -28.5Q26.3 -26.6 24.6 -24.6Q22.9 -22.8 20.5 -21.1Q18.2 -19.4 15.3 -18.3Q13.9 -17.7 12.8 -17.2Q11.8 -16.7 10.8 -16.3Q9 -15.4 8.1 -14.7Q7.2 -13.9 7.2 -13.2Q7.2 -12.2 8.8 -11.4Q10.5 -10.6 14.1 -10Q14.9 -10 15.7 -9.9Q16.5 -9.8 17.3 -9.8Q18.2 -9.7 19.2 -9.7Q20.2 -9.6 21.2 -9.6Q22.3 -9.6 23.4 -9.6Q29.7 -9.6 40.7 -9.9Q51.7 -10.3 69.1 -11.1Q73.9 -11.4 79 -11.5Q84.1 -11.7 88.9 -11.8Q93.7 -12 97.4 -12L97.6 -9.8Q89.9 -6.8 80.8 -4.3Q71.7 -1.7 62.3 0.2Q51.7 2.5 41.4 3.7Q31.1 5 22.6 5ZM24 -26.4Q23.8 -26.4 23.3 -26.9Q22.8 -27.4 22.8 -27.7Q22.8 -28.2 23.2 -29.3Q23.5 -30.5 24.2 -30.9Q25 -31.4 26 -33.3Q26.5 -34.2 26.8 -36.1Q27.1 -38 27.2 -40.8L27.6 -53.4Q27.7 -55.8 28 -57.7Q28.3 -59.7 29.2 -62.7Q29.8 -64.8 30.5 -66.5Q31.2 -68.1 32.2 -70.2Q33.5 -72.8 34.7 -74.9Q35.9 -76.9 37.5 -78.9Q39.1 -80.9 41.6 -83.3Q44 -85.7 47.6 -88.9Q51.3 -92.1 56.6 -96.6Q57.8 -97.7 59.1 -98.9Q60.5 -100.2 61.9 -101.6Q62.8 -102.5 63.7 -103.4Q64.5 -104.2 65.4 -105.1L66.5 -104.7Q66 -101.8 64.9 -98.8Q63.9 -95.8 62.7 -93.3Q61.5 -90.9 60.6 -89.7Q59.7 -88.6 58 -86.8Q56.2 -85.1 54 -83.1Q51.8 -81.2 49.6 -79.3Q47.5 -77.5 45.8 -76.1Q43.2 -74 41.2 -72Q39.1 -70.1 37.5 -68.5Q36 -66.9 35 -65.7Q34.1 -64.5 33.7 -63.9Q33.5 -63.5 33.3 -63Q33 -62.5 32.8 -61.9Q32.7 -61.2 32.6 -60.1Q32.5 -57.6 32.3 -55Q32.1 -52.4 32 -49.8Q31.7 -45.4 31.5 -42.5Q31.2 -39.5 30.8 -37.4Q30.4 -35.4 29.8 -33.8Q29.3 -32.1 28.5 -30.5Q27.8 -29.1 27 -28.1Q26.2 -27.2 25.5 -26.8Q24.8 -26.4 24 -26.4ZM36.3 -83 34.7 -83.6Q35.4 -85.5 37 -87.6Q38.6 -89.6 41.2 -92Q44 -94.6 46.8 -97.2Q49.7 -99.7 52.4 -102.3Q54 -103.8 54.8 -104.5Q55.6 -105.2 56 -105.6Q56.5 -106.1 57.2 -106.8Q57.9 -107.5 59.4 -109.1Q59.9 -109.6 60.4 -110.1Q60.9 -110.5 61.3 -110.9L62.4 -110.6Q61.5 -107.9 60.9 -106.6Q60.3 -105.2 59.2 -104.1Q57.4 -102.2 56 -100.9Q54.6 -99.6 53.3 -98.5Q52.1 -97.3 50.7 -96.1Q49.2 -94.8 47.2 -93.1Q42.2 -88.8 39.3 -86Q36.4 -83.2 36.3 -83ZM124.3 24.6Q119 24.6 115 22.4Q111.1 20.2 109 15.9Q106.9 11.6 106.9 5.5Q106.9 -0.7 108.5 -7.5Q110.1 -14.3 113.8 -21.3L116 -20.6Q114.1 -15.9 113.3 -12Q112.5 -8.1 112.5 -5Q112.5 -1.2 113.6 1.5Q114.6 4.2 116.7 5.8Q118.8 7.5 121.7 8.3Q124.5 9 128.1 9Q134.1 9 138.5 7Q142.9 5 145.8 1.5Q148.8 -2 150.4 -6.5Q151.7 -10.2 152.4 -16.6Q153.1 -23 153.2 -32L154.7 -32.4Q156.5 -31.9 158.8 -31.9Q160.3 -31.9 160.9 -30.4Q161.5 -28.9 161.5 -26.6Q161.5 -23.1 160.2 -21.2Q159 -19.3 156.9 -19.3H156.3Q156.1 -14.3 155.1 -9Q154.2 -3.8 152.6 1.2Q150.9 6.2 148.4 10.5Q145.9 14.8 142.4 17.9Q138.7 21.2 134.2 22.9Q129.7 24.6 124.3 24.6ZM165.1 18.7Q163.3 17 162.3 16.1Q161.4 15.2 160.7 14.6Q160 14 159 13.3V12.7Q159.5 11.9 160.3 10.9Q161.2 9.8 162.2 8.7Q163.2 7.6 164.1 6.8Q165 5.9 165.4 5.6H166Q167.8 6.7 168.8 7.6Q169.9 8.5 170.5 9.2Q171.9 7.6 173.3 6.2Q174.6 4.8 175.2 4.4H175.9Q178.6 6.2 180.1 7.6Q181.6 9 181.6 10.6Q181.6 12.2 179.7 14.1Q177.8 15.9 175.5 17.5H174.9Q173.5 16.2 172.6 15.4Q171.7 14.5 170.9 13.9Q169.5 16.1 165.6 18.7ZM156.5 -19.3Q156.1 -19.3 155.1 -19.5Q154.1 -19.8 154.1 -20.2V-28.5Q154.1 -29.9 155.2 -30.9Q156.3 -31.9 158.8 -31.9Q162.6 -31.9 165.2 -34.6Q167.8 -37.4 170.1 -43.2Q170.3 -43.7 170.5 -44.1Q170.7 -44.5 170.9 -44.9L172.6 -44.5Q172.3 -42.8 172.2 -41.8Q172.1 -40.8 172.1 -40.2Q172.1 -37.4 173.3 -36.1Q174.4 -34.9 177 -34.9Q180 -34.9 180 -28Q180 -24.9 178.9 -23.1Q177.9 -21.2 176.5 -20.5Q175.1 -19.8 173.7 -19.8Q170.8 -19.8 168.8 -22Q166.8 -24.2 166.8 -28.1Q166.8 -28.4 166.8 -28.8Q166.8 -29.1 166.8 -29.5Q164.8 -24.4 162.1 -21.8Q159.5 -19.3 156.5 -19.3ZM173.7 -19.8Q172.5 -19.8 171.6 -21.3Q170.7 -22.8 170.7 -26.5Q170.7 -29 171.4 -30.9Q172.1 -32.8 173.5 -33.9Q174.9 -34.9 177 -34.9Q180.6 -34.9 182.7 -37Q184.8 -39 185.2 -42.1Q185.7 -45.3 185.7 -48.7Q185.7 -52 185.9 -55.2Q186.1 -59 186.4 -62.6Q186.7 -66.3 187.2 -71Q187.5 -73.3 187.9 -75.4Q188.3 -77.5 189 -79.7Q189.7 -81.9 190.6 -84.2L192.3 -83.8Q191.3 -78.1 190.9 -70.9Q190.6 -63.6 190.6 -55.5Q190.6 -52.5 191 -50Q191.3 -47.5 192.3 -45.7Q193.3 -43.9 194.9 -42.9Q196.6 -41.9 199.3 -41.9Q201 -41.9 201.6 -40.4Q202.2 -39 202.2 -36.1Q202.2 -32.9 201.3 -30.8Q200.5 -28.7 199.1 -27.7Q197.6 -26.8 196 -26.8Q193.5 -26.8 191.7 -27.6Q189.9 -28.5 188.7 -30.3Q187.5 -32.1 186.8 -34.7Q185.4 -28.9 183.3 -25.7Q181.2 -22.4 178.8 -21.1Q176.3 -19.8 173.7 -19.8ZM196 -26.8Q194.6 -26.8 193.8 -28.3Q193.1 -29.9 193.1 -33.5Q193.1 -37.2 194.6 -39.5Q196.2 -41.9 199.3 -41.9Q200 -41.9 200.4 -42.1L203 -47.5Q203.5 -47.8 204.1 -47.8Q205.6 -47.8 206.5 -46.7Q207.3 -45.7 207.7 -44Q208.1 -42.4 208.1 -40.7Q208.1 -37 206.5 -33.9Q204.9 -30.7 202.1 -28.7Q199.4 -26.8 196 -26.8ZM208.9 29.5 207 27.4Q210.2 24.6 213.4 21.1Q216.6 17.5 219.6 13.2Q222.7 8.8 225.8 3.7Q230.3 -3.9 234.1 -9Q237.9 -14.1 240.8 -16.7Q242.8 -18.5 244.8 -19.9Q246.8 -21.3 248.7 -22.5Q250.7 -23.6 252.6 -24.5Q252.9 -24.4 253.3 -24.4Q253.7 -24.3 254.1 -24.2Q255.3 -24.2 256.1 -23.5Q256.9 -22.8 256.9 -20.9Q256.9 -19.3 255.9 -18Q254.9 -16.7 252.8 -15.8Q250.7 -14.9 248.3 -13.4Q245.8 -11.9 242.9 -9.8Q237.2 -5.6 230.7 3.9Q226.9 9.5 223.5 14Q220 18.5 216.5 22.3Q213 26.1 208.9 29.5ZM253.2 -16.3Q252.1 -16.3 251.7 -17Q251.3 -17.8 251.3 -18.7L250.9 -19.5L253.5 -27.6Q257 -38.5 260.6 -43.3Q264.3 -48 268.5 -48Q271.3 -48 272.6 -46.4Q273.8 -44.7 273.8 -42.4Q275.4 -43.4 276.9 -43.8Q278.4 -44.3 279.6 -44.3Q283.1 -44.3 284.5 -42.5Q285.9 -40.6 285.9 -38.3Q285.9 -36.6 285.2 -34.6Q284.5 -32.5 283.1 -29.9Q281.7 -27.4 279.6 -25.4Q277.4 -23.4 274.5 -21.9Q272.6 -21 270 -20.2Q267.5 -19.5 264.4 -19Q261.2 -18.5 257.4 -18.2Q256.9 -17.9 256.3 -17.6Q255.7 -17.3 255.2 -17.1Q254.6 -16.8 254 -16.5Q253.7 -16.4 253.6 -16.3Q253.4 -16.3 253.2 -16.3ZM256.3 -25.8Q259.6 -27.4 262.6 -29Q265.5 -30.6 267.4 -32.3Q269.2 -34.1 269.2 -35.7Q269.2 -36.4 268.3 -37.2Q267.4 -38 265.7 -38Q263.1 -38 261 -35.8Q260 -34.7 258.8 -32.2Q257.6 -29.7 256.3 -25.8ZM266.5 -24.4Q267.8 -24.7 269 -25Q270.1 -25.3 271.2 -25.6Q274.4 -26.6 276.4 -27.7Q278.5 -28.8 279.5 -30Q280.5 -31.3 280.5 -32.3Q280.5 -33.9 279.2 -34.5Q277.8 -35.2 276 -35.2Q275 -35.2 273.9 -35Q272.9 -34.8 272.3 -34.4Q270.9 -30.5 269.5 -28.2Q268 -25.9 266.5 -24.4ZM284.7 -8.3Q282.8 -10 281.8 -10.9Q280.9 -11.8 280.2 -12.4Q279.6 -13 278.6 -13.7V-14.3Q279 -15.1 279.9 -16.1Q280.7 -17.2 281.8 -18.3Q282.8 -19.4 283.7 -20.2Q284.5 -21.1 284.9 -21.4H285.6Q287.3 -20.3 288.4 -19.5Q289.4 -18.6 290.1 -17.9Q291.1 -19 292 -20Q293 -21 293.7 -21.7Q294.4 -22.4 294.8 -22.6H295.4Q298.1 -20.8 299.6 -19.5Q301.1 -18.1 301.1 -16.5Q301.1 -14.8 299.2 -12.9Q297.3 -11.1 295 -9.5H294.5Q294.2 -9.8 293.9 -10.2Q293.5 -10.5 292.7 -11.2Q292 -11.9 290.4 -13.2Q288.9 -11 285.2 -8.3ZM289.6 0.7Q288.5 -0.4 287.8 -1.1Q287.1 -1.8 286.3 -2.4Q285.6 -3.1 284.5 -4V-4.5Q285.2 -5.6 286.3 -6.7Q287.3 -7.8 288.4 -8.8Q289.4 -9.8 290.2 -10.4H290.7Q292.3 -9.3 293.9 -7.8Q295.4 -6.4 295.4 -5Q295.4 -3.9 294.1 -2.5Q292.8 -1.2 290.2 0.7ZM272.6 -39.6Q272.1 -39.6 272 -39.9Q271.8 -40.2 271.8 -40.4Q271.8 -41.3 273 -43.4Q274.2 -45.6 276.4 -48.5Q278.6 -51.3 281.4 -54.4Q284.3 -57.5 287.6 -60.1Q293.8 -65.1 298.9 -66.7L299.3 -66Q299.3 -65.6 298.7 -64Q298.2 -62.4 297.4 -60.5Q296.6 -58.6 295.8 -56.9Q295 -55.2 294.5 -54.6Q288.6 -53 283.7 -50Q278.8 -46.9 275.6 -42.3Q274.7 -41 273.9 -40.3Q273.2 -39.6 272.6 -39.6Z"/></svg><span>© Bait Al Rawi Restaurant · <span class="e">Prices in AED</span><span class="a">الأسعار بالدرهم</span></span></footer>
 
 <button class="cartbar" id="cartbar"><span><span class="cnt" id="cnt">0</span><span class="e">View order</span><span class="a">عرض الطلب</span></span><span id="cartTot">AED 0</span></button>
-<div class="help top" id="help"><a href="tel:+97165513001" aria-label="Call the restaurant"><svg class="i" aria-hidden="true"><use href="#i-tel"/></svg></a><a class="w" data-wa target="_blank" rel="noopener" href="https://wa.me/971503737639" aria-label="Chat on WhatsApp"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg></a></div>
 <div class="veil" id="veil"></div>
 <aside class="sheet" id="sheet" aria-label="Your order">
   <div class="grab"></div>
-  <div class="sh-h"><h3><span class="e">Your order</span><span class="a">طلبك</span></h3><button class="x" id="close" aria-label="Close">✕</button></div>
+  <div class="sh-h"><button class="x bk" id="bk" type="button" aria-label="Back to your order"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button><h3 class="h1s"><span class="e">Your order</span><span class="a">طلبك</span></h3><h3 class="h2s"><span class="e">Your details</span><span class="a">بياناتك</span></h3><button class="x" id="close" aria-label="Close">✕</button></div>
   <div class="sh-b">
     <div id="cartList"></div>
+    <div id="ups"></div>
     <div class="seg" id="mode"><button data-m="Delivery" class="on"><span class="e">🛵 Delivery</span><span class="a">توصيل</span></button><button data-m="Pickup"><span class="e">🥡 Pickup</span><span class="a">استلام</span></button><button data-m="Dine-in"><span class="e">🍽️ Dine-in</span><span class="a">في المطعم</span></button></div>
     <label class="lbl"><span class="e">Your name</span><span class="a">الاسم</span></label><input class="fld" id="fName" placeholder="Name" autocomplete="name">
     <label class="lbl"><span class="e">Phone <small>mobile 05XXXXXXXX or landline 06XXXXXXX</small></span><span class="a">الهاتف <small>متحرك أو أرضي</small></span></label><input class="fld" id="fPhone" placeholder="05XXXXXXXX" inputmode="numeric" maxlength="10" pattern="0[0-9]{9}|0[1-46-9][0-9]{7}" autocomplete="tel">
@@ -731,6 +773,7 @@ html.arm .cartbar .cnt{margin:0 0 0 9px}
     <div id="minNote" style="display:none;margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#fff4e5;color:#8a4b00;font-weight:700;font-size:14px"></div>
   </div>
   <div class="sh-f">
+    <button class="wa" id="next" type="button"><span class="e">Continue</span><span class="a">متابعة</span></button>
     <button class="wa" id="send"><span class="e">✅ Send order</span><span class="a">أرسل الطلب</span></button>
     <div class="note"><span class="e">Sample only: this order is not sent to the restaurant.</span><span class="a">تجربة فقط: هذا الطلب لا يُرسل إلى المطعم.</span></div>
   </div>
@@ -762,7 +805,9 @@ const noT = d => d.replace(/^No\. /, '<span class="e">No.</span><span class="a">
 const $ = s => document.querySelector(s);
 const cart = {}; // key -> {item, opt, qty}
 const sel = {};  // item id -> option index
-const SMALL = new Set();
+const SMALL = new Set(), NO = /^No\. \w+$/;
+/* short rows on a phone: quick to scan, and the page stays short */
+const ROWS = new Set(["breads", "soups", "salads", "breakfast", "desserts", "juices", "lassi", "colddrinks", "hotdrinks"]);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 // hero mosaic
@@ -781,16 +826,16 @@ function keyOf(it){ return it.id+"|"+(sel[it.id]||0); }
 function cardHTML(it, small){
   const opts = it.opts.length>1 ? `<div class="opts">${it.opts.map((o,i)=>`<button class="opt${(sel[it.id]||0)===i?" on":""}" data-o="${i}">${optT(o[0])} · ${o[1]}</button>`).join("")}</div>` : "";
   return `<article class="card${small?" compact":""}${(!it.hd&&!small&&it.img)?" lo":""}${it.img?"":" nophoto"}" data-id="${it.id}" data-s="${esc((it.en+" "+it.ar).toLowerCase())}">
-    ${it.img ? `<div class="ph">${photo(it)}${it.tag?`<span class="tag">${esc(it.tag)}</span>`:""}</div>` : (it.tag?`<span class="tag" style="position:static;margin:12px 0 0 14px;align-self:flex-start">${esc(it.tag)}</span>`:"")}
+    ${it.img ? `<div class="ph">${photo(it)}${it.tag?`<span class="tag">${esc(it.tag)}</span>`:""}${NO.test(it.desc)?`<span class="no">${noT(esc(it.desc))}</span>`:""}</div>` : (it.tag?`<span class="tag" style="position:static;margin:12px 0 0 14px;align-self:flex-start">${esc(it.tag)}</span>`:"")}
     <div class="body">
       <div class="nm"><h3>${esc(it.en)}</h3>${small?"":`<span class="ar">${esc(it.ar)}</span>`}</div>
       ${small?`<span class="ar" style="color:var(--mute);font-size:13px">${esc(it.ar)}</span>`:""}
-      ${it.desc && !small?`<p class="desc">${noT(esc(it.desc))}</p>`:""}
+      ${it.desc && !small && !(it.img && NO.test(it.desc))?`<p class="desc">${noT(esc(it.desc))}</p>`:""}
       ${opts}
       <div class="row"><span class="price">${priceOf(it)}<small>AED</small></span><span class="ctl"></span></div>
     </div></article>`;
 }
-$("#list").innerHTML = MENU.map(c=>`<section class="sec" id="s-${c.id}" data-c="${c.id}">
+$("#list").innerHTML = MENU.map(c=>`<section class="sec${ROWS.has(c.id)?" rows":""}" id="s-${c.id}" data-c="${c.id}">
   <div class="sec-h"><h2>${c.icon} ${esc(c.en)}</h2><span class="ar">${esc(c.ar)}</span></div>
   <div class="grid${SMALL.has(c.id)?" small":""}">${c.items.map(it=>cardHTML(it,SMALL.has(c.id))).join("")}</div></section>`).join("");
 
@@ -824,6 +869,8 @@ $("#list").addEventListener("click", e=>{
   if(a){ change(it, a.dataset.a==="+"?1:-1); renderCtl(card); return; }
   if(e.target.closest(".ph") && it.img){ $("#lbImg").src = e.target.closest(".ph").querySelector("img").src; $("#lbCap").textContent = `${it.en} · ${it.ar}`; $("#lb").classList.add("show"); try{ history.pushState({lb:1},""); }catch(e){} }
 });
+$("#allc").onclick = () => { let d = $("#cats"); if (!d) { d = document.createElement("dialog"); d.id = "cats"; document.body.append(d); d.addEventListener("click", e => { const a = e.target.closest("[data-go]"); if (e.target === d || e.target.closest("[data-x]") || a) d.close(); if (a) document.querySelector(`.chip[data-c="${a.dataset.go}"]`).click(); }); }
+  d.innerHTML = `<div class="sh-h"><h3><span class="e">What would you like?</span><span class="a">ماذا تحب أن تأكل؟</span></h3><button class="x" type="button" data-x aria-label="Close">✕</button></div><div class="cg">${MENU.map(c => { const p = c.items.find(i => i.img), n = c.items.filter(i => !i.hide).length; return `<button type="button" data-go="${c.id}">${p ? `<img src="${picSrc(p)}" width="52" height="52" alt="">` : ""}<span><b><span class="e">${esc(c.en)}</span><span class="a">${esc(c.ar)}</span></b><small>${n} <span class="e">dishes</span><span class="a">طبق</span></small></span></button>`; }).join("")}</div>`; d.showModal(); };
 $("#lb").onclick = ()=>{ $("#lb").classList.remove("show"); try{ if(history.state&&history.state.lb) history.back(); }catch(e){} };
 
 function total(){ return Object.values(cart).reduce((s,c)=>s+c.qty*c.it.opts[c.opt][1],0); }
@@ -838,6 +885,7 @@ function updateCart(){
       <div class="m"><b><span class="e">${esc(c.it.en)}</span><span class="a">${esc(c.it.ar)}</span></b><small>${o[0]?optT(o[0])+" · ":""}<bdi dir="ltr">${o[1]} × ${c.qty} = AED ${o[1]*c.qty}</bdi></small></div>
       <div class="step"><button data-a="-">−</button><span>${c.qty}</span><button data-a="+">+</button></div></div>`;
   }).join("") : `<p style="color:var(--mute);text-align:center;padding:20px 0"><span class="e">Your order is empty.</span><span class="a">طلبك فارغ.</span></p>`;
+  try { drawUps(); } catch (e) {}
   $("#send").disabled = !n; try { minNote(); } catch (e) {}
   try{ localStorage.setItem("baitalrawi_cart", JSON.stringify(Object.entries(cart).map(([k,c])=>[c.it.id,c.opt,c.qty]))); }catch(e){}
 }
@@ -854,7 +902,16 @@ try{ (JSON.parse(localStorage.getItem("baitalrawi_cart"))||[]).forEach(([id,opt,
 document.querySelectorAll(".card").forEach(renderCtl); updateCart(); $("#cartbar").classList.remove("bump");
 
 // sheet
-const openSheet=()=>{ if(Object.keys(cart).length) resetSheet(); $("#sheet").classList.add("show"); $("#veil").classList.add("show"); document.body.style.overflow="hidden"; try{ if(!history.state||!history.state.sheet) history.pushState({sheet:1},""); }catch(e){} refreshMenu(); };
+/* two steps: the food (with breads, drinks and sweets to add), then the customer's details */
+const step = n => { $("#sheet").classList.toggle("s1", n === 1); $("#sheet").classList.remove("fin"); const b = $(".sh-b"); if (b) b.scrollTop = 0; };
+$("#next").onclick = () => step(2); $("#bk").onclick = () => step(1);
+if (new URLSearchParams(location.search).get("key")) $("#sheet").classList.add("onestep");
+const UPS = ["breads", "lassi", "desserts"].map(k => ((MENU.find(c => c.id === k) || {}).items || []).filter(i => i.img && i.opts.length === 1));
+const drawUps = () => { const box = $("#ups"), L = [0, 1, 2, 3].flatMap(n => UPS.map(u => u[n])).filter(i => i && !i.off && !i.hide && !cart[i.id + "|0"]).slice(0, 7), x = box.querySelector(".ups")?.scrollLeft || 0;
+  box.innerHTML = L.length && count() ? `<h4><span class="e">Complete your table</span><span class="a">كمّل السفرة</span></h4><div class="ups">${L.map(i => `<button type="button" data-u="${i.id}" aria-label="Add ${esc(i.en)}"><img src="${picSrc(i)}" width="104" height="104" alt=""><b><span class="e">${esc(i.en)}</span><span class="a">${esc(i.ar)}</span></b><small>AED ${i.opts[0][1]}</small><i>+</i></button>`).join("")}</div>` : ""; if (L.length && count()) box.querySelector(".ups").scrollLeft = x; };
+$("#ups").addEventListener("click", e => { const b = e.target.closest("[data-u]"); if (!b) return; const it = ITEMS[b.dataset.u]; sel[it.id] = 0; change(it, 1); const c = document.querySelector(`.card[data-id="${it.id}"]`); if (c) renderCtl(c); });
+drawUps();
+const openSheet=()=>{ step(1); if(Object.keys(cart).length) resetSheet(); $("#sheet").classList.add("show"); $("#veil").classList.add("show"); document.body.style.overflow="hidden"; try{ if(!history.state||!history.state.sheet) history.pushState({sheet:1},""); }catch(e){} refreshMenu(); };
 /* after "Order received!", go back to a normal, empty order panel */
 const resetSheet=()=>{ const dn=$("#doneBox"); if(dn && dn.style.display!=="none"){ dn.style.display="none"; $(".sh-b:not(#doneBox)").style.display=""; $(".sh-f").style.display=""; } };
 const closeSheet=(fromBack)=>{ if(!$("#sheet").classList.contains("show")) return; $("#sheet").classList.remove("show"); $("#veil").classList.remove("show"); document.body.style.overflow=""; setTimeout(resetSheet, 350); if(fromBack!==true){ try{ if(history.state&&history.state.sheet) history.back(); }catch(e){} } };
@@ -984,7 +1041,7 @@ $("#send").onclick=async()=>{
   let dn = $("#doneBox"); if (!dn) { dn = document.createElement("div"); dn.id = "doneBox"; dn.className = "sh-b"; $(".sh-b").after(dn); }
   $(".sh-b:not(#doneBox)").style.display = "none"; dn.style.display = "";
   dn.innerHTML = `<div class="done"><div class="big">✅</div><h3><span class="e">Order received!</span><span class="a">استلمنا طلبك!</span></h3><p><span class="e">This is a test order. Tap Track to see what the customer sees.</span><span class="a">هذا طلب تجريبي. اضغط تتبع لترى ما يراه الزبون.</span></p><p><span class="e">Total</span><span class="a">المجموع</span>: <b><bdi>AED ${payload.total}</bdi></b> · ${mode === "Delivery" ? `<span class="e">cash on delivery</span><span class="a">الدفع عند الاستلام</span>` : `<span class="e">pay at the restaurant</span><span class="a">الدفع في المطعم</span>`}${table ? ` · <span class="e">Table</span><span class="a">طاولة</span> ` + esc(table) : ""}</p><p><span class="e">We will call ${esc(phone)} if we need anything.</span><span class="a">سنتصل بك على <bdi>${esc(phone)}</bdi> إذا احتجنا شيئاً.</span></p><div class="aft"><a class="lnk g" href="${esc(waLink(ordMsg))}" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="e">Send order on WhatsApp</span><span class="a">أرسل الطلب عبر واتساب</span></a><a class="lnk" href="tel:+97165513001"><svg class="i" aria-hidden="true"><use href="#i-tel"/></svg><span class="e">Call the restaurant</span><span class="a">اتصل بالمطعم</span></a></div></div>`;
-  $(".sh-f").style.display = "none";
+  $(".sh-f").style.display = "none"; $("#sheet").classList.add("fin");
   saveTrack({t: track, at: Date.now(), total: payload.total, mode});
   dn.insertAdjacentHTML("beforeend", `<button class="wa" style="margin-top:14px;background:var(--saffron);color:#2a1a00" id="trackNow"><span class="e">Track your order</span><span class="a">تتبع طلبك</span></button><button class="lnk" style="width:100%;justify-content:center;margin-top:10px" id="newOrder"><span class="e">Order something else</span><span class="a">اطلب شيئاً آخر</span></button>`);
   $("#trackNow").onclick = () => { closeSheet(); setTimeout(() => openTrack(track), 360); };
@@ -1196,9 +1253,8 @@ const WA_TEST = "[TEST from sample page, please ignore]"; /* live site: set to "
 function waLink(m, n) { return `https://wa.me/${n || WA_NUMBER}?text=${encodeURIComponent([WA_TEST, m].filter(Boolean).join("\n"))}`; }
 function waHi(ar) { document.querySelectorAll("[data-wa]").forEach(a => a.href = waLink(ar ? "مرحباً، لدي سؤال عن القائمة." : "Hi, I have a question about the menu.", a.dataset.wa)); }
 waHi(false);
-{ let ly = scrollY; const hp = $("#help");
-  addEventListener("scroll", () => { const y = scrollY; if (Math.abs(y - ly) < 12) return; hp.classList.toggle("tuck", y > ly && y > 240); ly = y; }, {passive: true});
-  new IntersectionObserver(([e]) => hp.classList.toggle("top", e.isIntersecting)).observe($("#nav")); }
+$("#askWa").href = waLink("Hi, can you help me choose? We are ... people.");
+
 
 /* Arabic menu switch (remembered on this phone) */
 function arSet(on) { document.documentElement.classList.toggle("arm", on); document.querySelectorAll("#arSw,#arSw2").forEach(b => b.textContent = on ? "English" : "عربي"); [["fName","Name","الاسم"],["fAddr","Building, flat no., area / landmark","المبنى، رقم الشقة، المنطقة أو معلم قريب"],["fTable","The number on your table","الرقم على طاولتك"],["fNote","Less spicy, extra sauce…","أقل حرارة، صلصة إضافية…"]].forEach(([i, e, a]) => { const f = $("#" + i); if (f) f.placeholder = on ? a : e; }); $("#q").placeholder = on ? "ابحث عن طبق" : "Search dishes… / ابحث"; waHi(on); try { localStorage.setItem("baitalrawi_ar", on ? "1" : "0"); } catch (e) {} }
